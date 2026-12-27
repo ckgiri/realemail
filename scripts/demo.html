@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>realemail demo</title>
+    <meta
+      name="description"
+      content="Finds typing mistakes in email addresses and suggests the right one. Try your own mistakes."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 3h14v10H1z' fill='%2326734d'/%3E%3Cpath d='M1 4l7 5 7-5' fill='none' stroke='%23fff' stroke-width='1.500'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --line: light-dark(#cbd5cf, #3a453f);
+        --green: light-dark(#1f6642, #7fd3a7);
+      }
+      body {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 40px 16px 64px;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        background: light-dark(#fff, #141916);
+        color: light-dark(#1b2420, #e5ebe7);
+      }
+      h1 {
+        margin: 0;
+        font-size: 32px;
+        line-height: 1.2;
+      }
+      h2 {
+        margin: 40px 0 8px;
+        font-size: 20px;
+      }
+      p {
+        margin: 4px 0 12px;
+      }
+      a {
+        color: var(--green);
+      }
+      label {
+        display: block;
+        font-weight: 600;
+      }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 4px;
+        padding: 8px 12px;
+        font: inherit;
+        font-size: 18px;
+        border: 1px solid light-dark(#75857c, #8b9a91);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #d98a1f;
+        outline-offset: 2px;
+      }
+      .realemail {
+        min-height: 44px;
+        margin-top: 4px;
+      }
+      .realemail button,
+      .examples button {
+        min-height: 44px;
+        font: inherit;
+        color: var(--green);
+        background: none;
+        cursor: pointer;
+      }
+      .realemail button {
+        padding: 0;
+        border: 0;
+        text-decoration: underline;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .examples {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .examples button {
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      pre {
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>realemail</h1>
+    <p>Finds typing mistakes in email addresses. Nothing you type here leaves your browser.</p>
+
+    <h2>Try it</h2>
+    <label for="email">Email address</label>
+    <input
+      id="email"
+      type="text"
+      inputmode="email"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      value="anna@gmial.com"
+    />
+    <p id="form" role="status"></p>
+    <p>Or press an example:</p>
+    <div class="examples">
+      <button>anna@hotmal.con</button>
+      <button>anna@gmail,com</button>
+      <button>anna@yahoo.co.ku</button>
+      <button>anna@my-company.ogr</button>
+      <button>anna@mail.com</button>
+      <button>anna.gmail.com</button>
+    </div>
+
+    <h2>The code</h2>
+    <pre><code>npm install realemail</code></pre>
+    <pre><code>import { suggestInInput } from 'realemail/input';
+
+suggestInInput(document.querySelector('#email'));</code></pre>
+    <p>
+      <a href="https://github.com/ckgiri/realemail">Code and guide on GitHub</a>, or
+      <a href="https://www.npmjs.com/package/realemail">the package on npm</a>
+    </p>
+
+    <script type="module">
+      import { checkEmail } from './index.js';
+      import { suggestInInput } from './input.js';
+
+      const texts = {
+        empty: 'The address is empty.',
+        'no-at': 'The @ is missing.',
+        'no-name': 'The part before the @ is missing.',
+        'no-domain': 'The part after the @ is missing.',
+        'no-ending': 'The ending, such as ".com", is missing.',
+        space: 'There is a space in the address.',
+        'wrong-character': 'A character is not allowed there.',
+        'too-long': 'The address is too long.',
+      };
+      const input = document.querySelector('#email');
+      const show = () => {
+        const { problem, suggestion } = checkEmail(input.value);
+        document.querySelector('#form').textContent = problem
+          ? texts[problem]
+          : suggestion
+            ? 'The form is right, but there may be a mistake.'
+            : 'Nothing looks wrong.';
+      };
+      suggestInInput(input);
+      input.addEventListener('input', show);
+      for (const button of document.querySelectorAll('.examples button')) {
+        button.addEventListener('click', () => {
+          input.value = button.textContent;
+          input.dispatchEvent(new Event('input'));
+          input.dispatchEvent(new Event('change'));
+        });
+      }
+      show();
+      input.dispatchEvent(new Event('change'));
+    </script>
+  </body>
+</html>

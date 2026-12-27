@@ -1,0 +1,83 @@
+{
+  "name": "realemail",
+  "version": "1.0.0",
+  "description": "Finds typing mistakes in email addresses, such as gmial.com, and suggests the right address. Works offline. Typed, zero dependencies.",
+  "keywords": [
+    "email",
+    "typo",
+    "mailcheck",
+    "suggestion",
+    "spelling",
+    "validation",
+    "form",
+    "did-you-mean",
+    "gmail",
+    "email-validation"
+  ],
+  "homepage": "https://ckgiri.github.io/realemail/",
+  "bugs": {
+    "url": "https://github.com/ckgiri/realemail/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/realemail.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "author": "CK Giri",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./input": {
+      "types": "./dist/input.d.ts",
+      "default": "./dist/input.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
+    "check": "npm run lint && npm run format:check && npm run test && npm run check:package",
+    "prepublishOnly": "npm run check",
+    "test:browser": "npm run build && node scripts/browsers.mjs",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "build:site": "npm run build && node scripts/site.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "@zootools/email-spell-checker": "^1.13.0",
+    "email-providers": "^2.29.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "mailcheck": "^1.1.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
